@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tossinvest-client"
+version = "0.1.0"
+description = "토스증권 Open API 비공식 파이썬 클라이언트 (Unofficial Toss Securities Open API client)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "hoyeon71" }]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31"]
+keywords = ["tossinvest", "toss securities", "토스증권", "open api", "stock", "trading", "unofficial"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.urls]
+Repository = "https://github.com/hoyeon71/tossinvest-client"
+
+[tool.setuptools]
+py-modules = ["tossinvest_client"]

@@ -1,0 +1,25 @@
+# 깃허브에서 릴리스를 만들면 시험을 돌리고 PyPI에 올린다.
+# PyPI 쪽에 이 저장소·이 파일·환경 pypi를 "Trusted Publisher"로 등록해 두어야 한다(토큰 없음).
+name: PyPI 배포
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/tossinvest-client
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install . build
+      - run: python tests/test_tossinvest_client.py
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
