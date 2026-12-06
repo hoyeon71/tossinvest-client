@@ -17,7 +17,7 @@ API를 직접 부를 때 번거로운 부분을 대신 처리합니다.
 ## 설치
 
 ```
-pip install git+https://github.com/hoyeon71/tossinvest-client
+pip install tossinvest-client
 ```
 
 Python 3.10 이상, 필요한 패키지는 `requests` 하나입니다.
